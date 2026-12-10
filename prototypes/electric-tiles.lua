@@ -6,7 +6,7 @@ local path = "__mooncrete__"
 
 local tile = table.deepcopy(data.raw["tile"]["mooncrete"])
 local item = table.deepcopy(data.raw["item"]["mooncrete"])
-item.subgroup = mods["Dectorio"] and DECT.ENABLED["item-group"] and "flooring-basic" or nil
+item.subgroup = mods["dectorio-fixes"] and DECT.ENABLED["item-group"] and "flooring-basic" or nil
 
 ElectricTilesDataInterface.modTilePrototypes({
     {tile = tile, item = item, others = { use_default_recipe = true}}
@@ -14,7 +14,7 @@ ElectricTilesDataInterface.modTilePrototypes({
 
 local tile = table.deepcopy(data.raw["tile"]["refined-mooncrete"])
 local item = table.deepcopy(data.raw["item"]["refined-mooncrete"])
-item.subgroup = mods["Dectorio"] and DECT.ENABLED["item-group"] and "flooring-basic" or nil
+item.subgroup = mods["dectorio-fixes"] and DECT.ENABLED["item-group"] and "flooring-basic" or nil
 
 ElectricTilesDataInterface.modTilePrototypes({
     {tile = tile, item = item, others = { use_default_recipe = true}}
@@ -29,7 +29,7 @@ for _, refined in ipairs({false, true}) do
     local recipe = {
         ingredients = {{type = "item", name = refined and "F077ET-refined-mooncrete" or "F077ET-mooncrete", amount = 15}}
     }
-    item.subgroup = data.raw["item-subgroup"]["F077ET-terrain-dect-refined-hazards"] and (refined and "F077ET-terrain-dect-refined-hazards" or "F077ET-terrain-dect-hazards") or nil
+    item.subgroup = mods["dectorio-fixes"] and DECT.ENABLED["item-group"] and (refined and "flooring-electric-hazard-refined-mooncrete" or "flooring-electric-hazard-mooncrete") or nil
 
     left.next_direction = "F077ET-"..doohickey.."-right"
     right.next_direction = "F077ET-"..doohickey.."-left"
@@ -46,7 +46,7 @@ ElectricTilesDataInterface.modTilePrototypes({
     {tile = tile, item = item, recipe = recipe, others = {result_amount = 15}}
 })
 
-if mods["Dectorio"] and DECT.ENABLED["concrete"] and settings.startup["DDgrid-variant"].value and settings.startup["DDelectric-grids"].value then
+if mods["dectorio-fixes"] and DECT.ENABLED["concrete"] and settings.startup["DDgrid-variant"].value and settings.startup["DDelectric-grids"].value then
     local tile = table.deepcopy(data.raw["tile"]["dect-concrete-grid"])
     local item = table.deepcopy(data.raw["item"]["dect-concrete-grid"])
     item.subgroup = DECT.ENABLED["item-group"] and "flooring-basic" or nil
@@ -63,14 +63,14 @@ ElectricTilesDataInterface.modTilePrototypes({
 })
 end
 
-if mods["Dectorio"] and DECT.ENABLED["painted-concrete"] and settings.startup["DDpainted-variants"].value and settings.startup["DDelectric-painted-variants"].value then
+if mods["dectorio-fixes"] and DECT.ENABLED["painted-concrete"] and settings.startup["DDpainted-variants"].value and settings.startup["DDelectric-painted-variants"].value then
     for _, colorize in pairs(tints) do
         local tile = table.deepcopy(data.raw["tile"][colorize.name.."-refined-mooncrete"])
         local item = table.deepcopy(data.raw["item"]["dect-"..colorize.name.."-refined-mooncrete"])
         local recipe = {
             ingredients = {{ type = "item", name = "F077ET-refined-mooncrete", amount = 15}}
         }
-        item.subgroup = DECT.ENABLED["item-group"] and "F077ET-terrain-dect-colored" or nil
+        item.subgroup = DECT.ENABLED["item-group"] and "flooring-electric-refined-mooncrete" or nil
 
 ElectricTilesDataInterface.modTilePrototypes({
     {tile = tile, item = item, recipe = recipe, others = {result_amount = 15}}
@@ -85,7 +85,7 @@ ElectricTilesDataInterface.modTilePrototypes({
         local recipe ={
             ingredients = {{type = "item", name = refined and "F077ET-refined-mooncrete" or "F077ET-mooncrete", amount = 15}}
         }
-        item.subgroup = DECT.ENABLED["item-group"] and (refined and "F077ET-terrain-dect-refined-hazards" or "F077ET-terrain-dect-hazards") or nil
+        item.subgroup = DECT.ENABLED["item-group"] and (refined and "flooring-electric-hazard-refined-mooncrete" or "flooring-electric-hazard-mooncrete") or nil
 
         left.next_direction = "F077ET-"..thingamajig.."-right"
         right.next_direction = "F077ET-"..thingamajig.."-left"
@@ -105,7 +105,7 @@ local upgradio = {
     type = "recipe",
     name = "F077ET-mooncrete-to-F077ET-refined-mooncrete",
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     energy_required = 13,
     auto_recycle = false,
     subgroup = data.raw["item-subgroup"]["flooring-basic"] and "flooring-basic" or nil,
@@ -123,7 +123,7 @@ local upgradio = {
 data:extend({upgradio})
 unlocker("F077ET-refined-concrete", "F077ET-mooncrete-to-F077ET-refined-mooncrete")
 
-if mods["Dectorio"] and DECT.ENABLED["item-group"] then
+if mods["dectorio-fixes"] and DECT.ENABLED["item-group"] then
     local stone = data.raw["recipe"]["F077ET-stone-brick"]
     stone.subgroup = "flooring-basic"
     local concrete = data.raw["recipe"]["F077ET-concrete"]
@@ -140,7 +140,7 @@ if mods["Dectorio"] and DECT.ENABLED["item-group"] then
     upgrade2.subgroup = "flooring-basic"
 end
 
-if mods["Dectorio"] and not DECT.CONFIG.SETTINGS["vanilla_hazard_concrete"] then
+if mods["dectorio-fixes"] and not DECT.CONFIG.SETTINGS["vanilla_hazard_concrete"] then
     local newcrete_left = data.raw["tile"]["F077ET-hazard-mooncrete-left"]
     newcrete_left.variants =
     {

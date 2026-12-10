@@ -1,16 +1,17 @@
 {
 "name": "mooncrete",
-"version": "2.0.1",
+"version": "2.0.5",
 "title": "Mooncrete and Lunar Asphalt",
 "author": "duplicitousDemiurge",
 "dependencies": [
-    "base >= 2.0.0", 
+    "base", 
     "space-age",
     "planet-muluna",
     "? AsphaltRoadsPatched",
-    "? Dectorio",
-    "? electric-tiles"
+    "? dectorio-fixes",
+    "? electric-tiles",
+    "? crushing-industry"
 ],
 "description": "A small add-on for Muluna that adds new mooncrete and refined mooncrete tiles, as well as an alternate asphalt-from-bitumen recipe if you have that mod installed.",
-"factorio_version": "2.0"
+"factorio_version": "2.1"
 }

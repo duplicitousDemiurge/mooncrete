@@ -3,6 +3,9 @@ local path = "__mooncrete__"
 if data.raw["technology"]["Arci-asphalt"] then
 local altphalt = table.deepcopy(data.raw["recipe"]["Arci-asphalt"])
 altphalt.name = "asphalt-from-bitumen"
+altphalt.categories = {"crafting-with-fluid"}
+altphalt.icon = path.."/graphics/altphalt.png"
+altphalt.icon_size = 64
 altphalt.ingredients =
 {
     {type = "fluid", name = "tar", amount = 100},
@@ -20,7 +23,7 @@ data:extend(
         icon = path.."/graphics/mooncrete_icon.png",
         energy_required = 12,
         enabled = false,
-        category = "crafting-with-fluid",
+        categories = {"crafting-with-fluid"},
         ingredients =
         {
             {type = "item", name = "muluna-lunar-regolith", amount = 5},
@@ -36,7 +39,7 @@ data:extend(
         icon = path.."/graphics/refined-mooncrete_icon.png",
         energy_required = 13,
         enabled = false,
-        category = "crafting-with-fluid",
+        categories = {"crafting-with-fluid"},
         ingredients =
         {
             {type = "item", name = "mooncrete", amount = 15},
@@ -52,7 +55,7 @@ data:extend(
         icon = path.."/graphics/hazard-mooncrete_icon.png",
         energy_required = 0.25,
         enabled = false,
-        category = "crafting",
+        categories = {"crafting"},
         ingredients =
         {
             {type = "item", name = "mooncrete", amount = 15}
@@ -65,7 +68,7 @@ data:extend(
         icon = path.."/graphics/refined-hazard-mooncrete_icon.png",
         energy_required = 0.25,
         enabled = false,
-        category = "crafting",
+        categories = {"crafting"},
         ingredients =
         {
             {type = "item", name = "refined-mooncrete", amount = 15}

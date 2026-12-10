@@ -55,7 +55,7 @@ data:extend({
         }
 })
 
-if mods["Dectorio"] then
+if mods["dectorio-fixes"] then
     data:extend({
         {
             type = "bool-setting",

@@ -32,8 +32,8 @@ local irontile = table.deepcopy(data.raw["tile"]["dect-iron-ore-gravel"])
 local ironrecipe = table.deepcopy(data.raw["recipe"]["dect-iron-ore-gravel"])
     ironrecipe.name = "dect-iron-ore-gravel-muluna"
     if mods["crushing-industry"] then
-        ironrecipe.category = "basic-crushing" else
-        ironrecipe.category = "crushing"
+        ironrecipe.categories = {"basic-crushing"} else
+        ironrecipe.categories = {"crushing"}
     end
     ironrecipe.localised_name = "Iron gravel (Muluna)"
     ironrecipe.results[1].name = "dect-iron-ore-gravel-muluna"
@@ -57,8 +57,8 @@ local coppertile = table.deepcopy(data.raw["tile"]["dect-copper-ore-gravel"])
 local copperrecipe = table.deepcopy(data.raw["recipe"]["dect-copper-ore-gravel"])
     copperrecipe.name = "dect-copper-ore-gravel-muluna"
     if mods["crushing-industry"] then
-        copperrecipe.category = "basic-crushing" else
-        copperrecipe.category = "crushing"
+        copperrecipe.categories = {"basic-crushing"} else
+        copperrecipe.categories = {"crushing"}
     end
     copperrecipe.localised_name = "Copper gravel (Muluna)"
     copperrecipe.results[1].name = "dect-copper-ore-gravel-muluna"
@@ -82,8 +82,8 @@ local coaltile = table.deepcopy(data.raw["tile"]["dect-coal-gravel"])
 local coalrecipe = table.deepcopy(data.raw["recipe"]["dect-coal-gravel"])
     coalrecipe.name = "dect-coal-gravel-muluna"
     if mods["crushing-industry"] then
-        coalrecipe.category = "basic-crushing" else
-        coalrecipe.category = "crushing"
+        coalrecipe.categories = {"basic-crushing"} else
+        coalrecipe.categories = {"crushing"}
     end
     coalrecipe.localised_name = "Coal gravel (Muluna)"
     coalrecipe.results[1].name = "dect-coal-gravel-muluna"
@@ -107,8 +107,8 @@ local stonetile = table.deepcopy(data.raw["tile"]["dect-stone-gravel"])
 local stonerecipe = table.deepcopy(data.raw["recipe"]["dect-stone-gravel"])
     stonerecipe.name = "dect-stone-gravel-muluna"
     if mods["crushing-industry"] then
-        stonerecipe.category = "basic-crushing" else
-        stonerecipe.category = "crushing"
+        stonerecipe.categories = {"basic-crushing"} else
+        stonerecipe.categories = {"crushing"}
     end
     stonerecipe.localised_name = "Stone gravel (Muluna)"
     stonerecipe.results[1].name = "dect-stone-gravel-muluna"
@@ -133,7 +133,7 @@ local tincan_recipe = {
         icon = path.."/graphics/Dectorio/icons/alumina-gravel.png",
         energy_required = 0.1,
         enabled = true,
-        category = "crafting",
+        categories = {"crafting"},
         ingredients =
         {
             {type = "item", name = "alumina-crushed", amount = 1}
@@ -211,7 +211,7 @@ local moonrock_recipe = {
         icon = path.."/graphics/Dectorio/icons/regolith-gravel.png",
         energy_required = 0.1,
         enabled = true,
-        category = data.raw["recipe-category"]["basic-crushing"] and "basic-crushing" or "crushing",
+        categories = {data.raw["recipe-category"]["basic-crushing"] and "basic-crushing" or "crushing"},
         ingredients =
         {
             {type = "item", name = "muluna-lunar-regolith", amount = 1}
@@ -240,7 +240,7 @@ local tincan_recipe = {
         icon = path.."/graphics/Dectorio/icons/alumina-gravel_muluna.png",
         energy_required = 0.1,
         enabled = true,
-        category = data.raw["recipe-category"]["basic-crushing"] and "basic-crushing" or "crushing",
+        categories = {data.raw["recipe-category"]["basic-crushing"] and "basic-crushing" or "crushing"},
         ingredients =
         {
             {type = "item", name = "alumina-crushed", amount = 1}
@@ -528,11 +528,11 @@ if not DECT.CONFIG.SETTINGS["vanilla_hazard_concrete"] then
 end
 
 if mods["crushing-industry"] and DECT.ENABLED["gravel"] then
-    data.raw["recipe"]["dect-stone-gravel"].category = "basic-crushing"
-    data.raw["recipe"]["dect-iron-ore-gravel"].category = "basic-crushing"
-    data.raw["recipe"]["dect-copper-ore-gravel"].category = "basic-crushing"
-    data.raw["recipe"]["dect-coal-gravel"].category = "basic-crushing"
+    data.raw["recipe"]["dect-stone-gravel"].categories = {"basic-crushing"}
+    data.raw["recipe"]["dect-iron-ore-gravel"].categories = {"basic-crushing"}
+    data.raw["recipe"]["dect-copper-ore-gravel"].categories = {"basic-crushing"}
+    data.raw["recipe"]["dect-coal-gravel"].categories = {"basic-crushing"}
 end
 if mods["crushing-industry"] and DECT.ENABLED["gravel"] and settings.startup["DDextra-gravel"].value then
-    data.raw["recipe"]["dect-alumina-gravel"].category = "basic-crushing"
+    data.raw["recipe"]["dect-alumina-gravel"].categories = {"basic-crushing"}
 end

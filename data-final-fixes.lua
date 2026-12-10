@@ -1,4 +1,4 @@
-if mods["Dectorio"] then require("__mooncrete__.prototypes.Dectorio") end
+if mods["dectorio-fixes"] then require("__mooncrete__.prototypes.dectorio") end
 if mods["electric-tiles"] then require("__mooncrete__.prototypes.electric-tiles") end
 
 --concrete disablement--
@@ -22,7 +22,7 @@ if mods["planet-muluna"] then
     end
 end
 
-if mods["planet-muluna"] and mods["Dectorio"] then
+if mods["planet-muluna"] and mods["dectorio-fixes"] then
     local nothanks = {"dect-wood-floor", "dect-iron-ore-gravel", "dect-copper-ore-gravel", "dect-stone-gravel", "dect-coal-gravel", "dect-concrete-grid", "dect-paint-emergency", "dect-paint-radiation", "dect-paint-safety", "dect-paint-caution", "dect-paint-danger", "dect-paint-defect", "dect-paint-operations", "dect-paint-refined-emergency", "dect-paint-refined-radiation", "dect-paint-refined-safety", "dect-paint-refined-caution", "dect-paint-refined-danger", "dect-paint-refined-defect", "dect-paint-refined-operations", "dect-red-refined-concrete", "dect-green-refined-concrete", "dect-blue-refined-concrete", "dect-orange-refined-concrete", "dect-yellow-refined-concrete", "dect-pink-refined-concrete", "dect-purple-refined-concrete", "dect-black-refined-concrete", "dect-brown-refined-concrete", "dect-cyan-refined-concrete", "dect-acid-refined-concrete"}
     for _, name in ipairs(nothanks) do
         local item = data.raw["item"][name]
@@ -44,15 +44,12 @@ end
 
 --organize--
 
-if mods ["Dectorio"] and DECT.ENABLED["item-group"] and mods["electric-tiles"] then
-    data.raw["item-subgroup"]["F077ET-terrain"].order = "i-e-a"
-    data.raw["item-subgroup"]["F077ET-terrain-dect-hazards"].order = "i-e-b"
-    data.raw["item-subgroup"]["F077ET-terrain-dect-refined-hazards"].order = "i-e-c"
-    data.raw["item-subgroup"]["F077ET-terrain-dect-colored"].order = "i-e-d"
-
+if mods["dectorio-fixes"] and DECT.ENABLED["item-group"] and mods["electric-tiles"] then
+    local et_terrain = data.raw["item-subgroup"]["F077ET-terrain"]
+    if et_terrain then et_terrain.order = "i-e-a" end
 end
 
-if mods["Dectorio"] and DECT.ENABLED["painted-concrete"] and DECT.ENABLED["item-group"] and settings.startup["DDpainted-variants"].value then
+if mods["dectorio-fixes"] and DECT.ENABLED["painted-concrete"] and DECT.ENABLED["item-group"] and settings.startup["DDpainted-variants"].value then
     for _, rainbow in ipairs({"emergency", "radiation", "safety", "caution", "danger", "defect", "operations"}) do
         local name = "dect-paint-"..rainbow.."-mooncrete"
         for _, type in ipairs({"item", "recipe"}) do
@@ -84,7 +81,7 @@ if mods["Dectorio"] and DECT.ENABLED["painted-concrete"] and DECT.ENABLED["item-
 end
 
 
-if mods["Dectorio"] and mods["electric-tiles"] and DECT.ENABLED["painted-concrete"] and DECT.ENABLED["item-group"] and settings.startup["DDpainted-variants"].value and settings.startup["DDelectric-painted-variants"].value then
+if mods["dectorio-fixes"] and mods["electric-tiles"] and DECT.ENABLED["painted-concrete"] and DECT.ENABLED["item-group"] and settings.startup["DDpainted-variants"].value and settings.startup["DDelectric-painted-variants"].value then
     for _, rainbow in ipairs({"hazard", "emergency", "radiation", "safety", "caution", "danger", "defect", "operations"}) do
         local name = "F077ET-dect-paint-"..rainbow.."-mooncrete"
         for _, type in ipairs({"item", "recipe"}) do
@@ -113,8 +110,8 @@ if mods["Dectorio"] and mods["electric-tiles"] and DECT.ENABLED["painted-concret
     data.raw["item"]["F077ET-hazard-mooncrete"].subgroup = "flooring-electric-hazard-mooncrete"
     data.raw["recipe"]["F077ET-refined-hazard-mooncrete"].subgroup = "flooring-electric-hazard-refined-mooncrete"
     data.raw["item"]["F077ET-refined-hazard-mooncrete"].subgroup = "flooring-electric-hazard-refined-mooncrete"
-    data.raw["recipe"]["F077ET-hazard-concrete"].subgroup = "F077ET-terrain-dect-hazards"
-    data.raw["item"]["F077ET-hazard-concrete"].subgroup = "F077ET-terrain-dect-hazards"
-    data.raw["recipe"]["F077ET-refined-hazard-concrete"].subgroup = "F077ET-terrain-dect-refined-hazards"
-    data.raw["item"]["F077ET-refined-hazard-concrete"].subgroup = "F077ET-terrain-dect-refined-hazards"
+    data.raw["recipe"]["F077ET-hazard-concrete"].subgroup = "flooring-electric-hazard-mooncrete"
+    data.raw["item"]["F077ET-hazard-concrete"].subgroup = "flooring-electric-hazard-mooncrete"
+    data.raw["recipe"]["F077ET-refined-hazard-concrete"].subgroup = "flooring-electric-hazard-refined-mooncrete"
+    data.raw["item"]["F077ET-refined-hazard-concrete"].subgroup = "flooring-electric-hazard-refined-mooncrete"
 end

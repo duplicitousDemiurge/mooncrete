@@ -165,7 +165,7 @@ data:extend({
        { type = "collision-layer", name = "muluna-no-paving" }
 })
 
-if mods["Dectorio"] and DECT.ENABLED["item-group"] then
+if mods["dectorio-fixes"] and DECT.ENABLED["item-group"] then
 data:extend({
     {
     type = "item-subgroup",
@@ -188,7 +188,7 @@ data:extend({
 })
 end
 
-if mods["Dectorio"] and DECT.ENABLED["item-group"] and mods["electric-tiles"] then
+if mods["dectorio-fixes"] and DECT.ENABLED["item-group"] and mods["electric-tiles"] then
 data:extend({
     {
     type = "item-subgroup",
